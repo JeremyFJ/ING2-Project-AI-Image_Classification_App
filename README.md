@@ -92,3 +92,20 @@ This repository contains a simple FastApi application with an endpoint and a Gra
     ```bash
     sudo docker stop $(sudo docker ps -a -q --filter ancestor=neovision --format="{{.ID}}")
     ```
+
+### 2.3 HTTP/2 support
+
+- The Docker image now starts the app with Hypercorn so it can negotiate HTTP/2 when the container terminates TLS directly.
+
+- To enable direct HTTPS + HTTP/2, provide both `SSL_CERTFILE` and `SSL_KEYFILE` and bind the HTTPS port:
+    ```bash
+    sudo docker run \
+      -e PORT=443 \
+      -e SSL_CERTFILE=/certs/fullchain.pem \
+      -e SSL_KEYFILE=/certs/privkey.pem \
+      -v /path/to/certs:/certs:ro \
+      -p 443:443 \
+      neovision
+    ```
+
+- If HTTPS is terminated by a reverse proxy or load balancer, the proxy must also be configured for HTTP/2. Changing the FastAPI container alone will not upgrade the browser connection protocol in that setup.

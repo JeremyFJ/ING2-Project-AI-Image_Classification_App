@@ -1,5 +1,6 @@
 fastapi==0.95.0
 uvicorn==0.21.1
+hypercorn==0.17.3
 pillow==9.0.1
 gradio==3.24.1
 tensorflow==2.12.0
